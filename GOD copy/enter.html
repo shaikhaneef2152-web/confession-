@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090306">
+  <title>A little more of us</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --red: #ef244f;
+      --rose: #f1d2d9;
+      --muted: #b9959d;
+      --panel: rgba(22, 5, 11, .76);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      color: var(--rose);
+      background:
+        radial-gradient(ellipse at 80% 20%, rgba(153, 12, 47, .2), transparent 28rem),
+        radial-gradient(ellipse at 12% 90%, rgba(103, 5, 31, .2), transparent 25rem),
+        linear-gradient(145deg, #050203, #16040a 58%, #050203);
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    .grain {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      opacity: .08;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+    }
+
+    .layout {
+      position: relative;
+      width: min(900px, 90vw);
+      padding: clamp(1.5rem, 5vw, 3.5rem);
+    }
+
+    .flower {
+      position: absolute;
+      top: -32px;
+      right: 5%;
+      width: 115px;
+      aspect-ratio: 1;
+      opacity: .76;
+      filter: drop-shadow(0 10px 26px rgba(239, 36, 79, .28));
+      animation: float 7s ease-in-out infinite;
+    }
+
+    .flower i {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 33px;
+      height: 59px;
+      border-radius: 80% 20% 70% 30%;
+      transform-origin: 50% 80%;
+      background: linear-gradient(145deg, #f03c61, #9c092a 78%);
+    }
+
+    .flower i:nth-child(1) { transform: translate(-50%, -80%) rotate(0deg); }
+    .flower i:nth-child(2) { transform: translate(-50%, -80%) rotate(60deg); }
+    .flower i:nth-child(3) { transform: translate(-50%, -80%) rotate(120deg); }
+    .flower i:nth-child(4) { transform: translate(-50%, -80%) rotate(180deg); }
+    .flower i:nth-child(5) { transform: translate(-50%, -80%) rotate(240deg); }
+    .flower i:nth-child(6) { transform: translate(-50%, -80%) rotate(300deg); }
+
+    .eyebrow {
+      margin: 0 0 1rem;
+      color: #bd7183;
+      font-family: Arial, sans-serif;
+      font-size: .65rem;
+      letter-spacing: .4em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0 0 2rem;
+      color: #fff0f3;
+      font-size: clamp(3rem, 8vw, 6rem);
+      font-weight: 400;
+      letter-spacing: -.055em;
+      line-height: .96;
+    }
+
+    .card {
+      position: relative;
+      min-height: 350px;
+      padding: clamp(1.5rem, 5vw, 3.5rem);
+      border: 1px solid rgba(255, 120, 148, .2);
+      background: var(--panel);
+      box-shadow: 0 30px 90px rgba(0, 0, 0, .4);
+      backdrop-filter: blur(14px);
+    }
+
+    .page {
+      display: none;
+      animation: appear .6s ease both;
+    }
+
+    .page.active { display: block; }
+
+    .page-label {
+      margin: 0 0 1rem;
+      color: #b9687c;
+      font-family: Arial, sans-serif;
+      font-size: .62rem;
+      letter-spacing: .34em;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      margin: 0 0 1.25rem;
+      color: #f7dfe4;
+      font-size: clamp(2rem, 5vw, 3.8rem);
+      font-weight: 400;
+      letter-spacing: -.04em;
+    }
+
+    .page p:last-child {
+      max-width: 670px;
+      margin: 0;
+      color: #d8bcc3;
+      font-size: clamp(1.05rem, 2vw, 1.28rem);
+      line-height: 1.85;
+    }
+
+    .navigation {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .back, .arrow {
+      display: inline-flex;
+      min-height: 46px;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(255, 163, 183, .25);
+      border-radius: 999px;
+      background: rgba(10, 2, 5, .56);
+      color: #f4d9df;
+      font-family: Arial, sans-serif;
+      text-decoration: none;
+      transition: .25s ease;
+      cursor: pointer;
+    }
+
+    .back {
+      padding: 0 1.15rem;
+      font-size: .65rem;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+
+    .next-letter {
+      display: none;
+      width: fit-content;
+      margin: 1rem auto 0;
+      padding: .9rem 1.2rem;
+    }
+
+    .next-letter.visible { display: inline-flex; }
+
+    .arrow {
+      width: 46px;
+      font-size: 1.2rem;
+    }
+
+    .back:hover, .arrow:hover {
+      border-color: #ff718f;
+      background: #a90c2e;
+      box-shadow: 0 8px 28px rgba(239, 36, 79, .2);
+      transform: translateY(-2px);
+    }
+
+    .pages {
+      display: flex;
+      gap: 7px;
+    }
+
+    .pages button {
+      width: 22px;
+      height: 3px;
+      border: 0;
+      padding: 0;
+      background: #54212d;
+      cursor: pointer;
+      transition: .3s ease;
+    }
+
+    .pages button.active {
+      width: 40px;
+      background: var(--red);
+    }
+
+    @keyframes appear {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes float {
+      50% { transform: translateY(10px) rotate(7deg); }
+    }
+
+    @media (max-width: 600px) {
+      body { overflow-y: auto; }
+      .layout { width: 100%; padding: 2rem 1.15rem; }
+      .flower { top: -5px; right: 10%; transform: scale(.72); }
+      h1 { max-width: 75%; margin-top: 1.5rem; font-size: clamp(2.7rem, 13vw, 4rem); }
+      .card { min-height: 420px; padding: 1.5rem; }
+      .page p:last-child { line-height: 1.72; }
+      .back { padding: 0 .85rem; font-size: .58rem; }
+    }
+  </style>
+  <link rel="stylesheet" href="petal-hunt.css">
+  <link rel="stylesheet" href="music.css">
+</head>
+<body data-petal-page="enter">
+  <div class="grain"></div>
+  <main class="layout">
+    <div class="flower" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <p class="eyebrow">For the girl who haunts my thoughts</p>
+    <h1>A little more<br>of us.</h1>
+
+    <section class="card" aria-live="polite">
+      <article class="page active">
+        <p class="page-label">Chapter I — Midnight</p>
+        <h2>The dangerous smile.</h2>
+        <p>Some people make a room brighter. You make the darkness look jealous. Every time you smile, I forget my best comebacks—so thank you for turning me silent, beautiful, and mildly incapable of basic speech. I would still choose you in every lifetime, even if we had to share the last slice of pizza.</p>
+      </article>
+
+      <article class="page">
+        <p class="page-label">Chapter II — Devotion</p>
+        <h2>A beautiful kind of ruin.</h2>
+        <p>If loving you is a crime, I want the longest sentence. You are the soft part of every nightmare, the warm hand in every cold room, and the only notification I never need to put on silent. Stay close—my heart has terrible aim, and somehow it keeps finding you.</p>
+      </article>
+
+      <article class="page">
+        <p class="page-label">Chapter III — Forever</p>
+        <h2>Still your person.</h2>
+        <p>One day we will laugh about this dramatic little page, probably while you catch me staring again. Until then, keep my secret: I fell first, but I am absolutely letting you pretend you did. You, me, a red rose, and forever—dark, sweet, and a little ridiculous.</p>
+      </article>
+    </section>
+
+    <nav class="navigation" aria-label="Story navigation">
+      <a class="back" href="index.html">← Back to the beginning</a>
+      <div class="pages" aria-label="Choose a page">
+        <button class="active" type="button" aria-label="Page 1"></button>
+        <button type="button" aria-label="Page 2"></button>
+        <button type="button" aria-label="Page 3"></button>
+      </div>
+      <button class="arrow" id="next" type="button" aria-label="Next page">›</button>
+    </nav>
+    <a class="back next-letter" id="lastConfession" href="enter2.html">Read my confession →</a>
+  </main>
+
+  <script>
+    const pages = [...document.querySelectorAll(".page")];
+    const indicators = [...document.querySelectorAll(".pages button")];
+    const lastConfession = document.getElementById("lastConfession");
+    let currentPage = 0;
+
+    function showPage(index) {
+      currentPage = (index + pages.length) % pages.length;
+      pages.forEach((page, pageIndex) => page.classList.toggle("active", pageIndex === currentPage));
+      indicators.forEach((indicator, pageIndex) => indicator.classList.toggle("active", pageIndex === currentPage));
+      lastConfession.classList.toggle("visible", currentPage === pages.length - 1);
+    }
+
+    document.getElementById("next").addEventListener("click", () => showPage(currentPage + 1));
+    indicators.forEach((indicator, index) => {
+      indicator.addEventListener("click", () => showPage(index));
+    });
+  </script>
+  <script src="petal-hunt.js" defer></script>
+  <script src="music.js" defer></script>
+</body>
+</html>

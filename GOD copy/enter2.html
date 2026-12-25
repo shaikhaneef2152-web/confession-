@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090306">
+  <title>My Confession</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --red: #ef244f;
+      --rose: #f1d2d9;
+      --muted: #bc808f;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 4rem 1.25rem;
+      color: var(--rose);
+      background:
+        radial-gradient(ellipse at 82% 10%, rgba(153, 12, 47, .2), transparent 28rem),
+        radial-gradient(ellipse at 8% 90%, rgba(103, 5, 31, .18), transparent 25rem),
+        linear-gradient(145deg, #050203, #16040a 58%, #050203);
+      font-family: Georgia, "Times New Roman", serif;
+      transition: background .8s ease;
+    }
+
+    body.celebration {
+      background:
+        radial-gradient(ellipse at 50% 35%, rgba(207, 16, 57, .48), transparent 31rem),
+        radial-gradient(ellipse at 12% 90%, rgba(137, 8, 39, .36), transparent 28rem),
+        linear-gradient(145deg, #100207, #4b071c 55%, #160309);
+    }
+
+    .confession {
+      position: relative;
+      width: min(820px, 100%);
+      margin: 0 auto;
+      padding: clamp(2rem, 7vw, 5rem);
+      border: 1px solid rgba(255, 120, 148, .2);
+      background: rgba(16, 3, 7, .75);
+      box-shadow: 0 30px 100px rgba(0, 0, 0, .45);
+      animation: appear .9s ease both;
+    }
+
+    .eyebrow {
+      margin: 0 0 1.2rem;
+      color: var(--muted);
+      font-family: Arial, sans-serif;
+      font-size: .64rem;
+      letter-spacing: .38em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0 0 2rem;
+      color: #fff0f3;
+      font-size: clamp(2.8rem, 8vw, 5.7rem);
+      font-weight: 400;
+      letter-spacing: -.05em;
+      line-height: .98;
+    }
+
+    .prose {
+      margin: 0;
+      color: #e0c5cb;
+      font-size: clamp(1.08rem, 2vw, 1.25rem);
+      line-height: 1.9;
+    }
+
+    .prose br { content: ""; display: block; margin-bottom: .7em; }
+
+    .signature {
+      margin: 2.5rem 0 0;
+      color: #f17b94;
+      font-size: 1.15rem;
+      font-style: italic;
+    }
+
+    .back {
+      display: flex;
+      width: fit-content;
+      min-height: 46px;
+      align-items: center;
+      justify-content: center;
+      padding: 0 1.1rem;
+      border: 1px solid rgba(255, 163, 183, .25);
+      border-radius: 999px;
+      background: rgba(10, 2, 5, .56);
+      color: #f4d9df;
+      font-family: Arial, sans-serif;
+      font-size: .62rem;
+      letter-spacing: .15em;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: .25s ease;
+      cursor: pointer;
+    }
+
+    .back:hover {
+      border-color: #ff718f;
+      background: #a90c2e;
+      box-shadow: 0 8px 28px rgba(239, 36, 79, .2);
+      transform: translateY(-2px);
+    }
+
+    .choices {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: .8rem;
+      margin: 1.5rem auto 0;
+    }
+
+    .popup {
+      width: min(440px, calc(100% - 2rem));
+      padding: 2rem;
+      border: 1px solid rgba(255, 120, 148, .32);
+      background: linear-gradient(145deg, #210711, #090306 85%);
+      color: var(--rose);
+      box-shadow: 0 25px 90px rgba(0, 0, 0, .65);
+      text-align: center;
+    }
+
+    .popup::backdrop {
+      background: rgba(3, 1, 2, .82);
+      backdrop-filter: blur(7px);
+    }
+
+    .popup p {
+      margin: 0 0 1.5rem;
+      color: #fff0f3;
+      font-size: clamp(1.2rem, 5vw, 1.65rem);
+      line-height: 1.5;
+    }
+
+    .popup .back { margin: 0 auto; }
+
+    .yes-button {
+      display: flex;
+      width: fit-content;
+      min-height: 50px;
+      align-items: center;
+      justify-content: center;
+      margin: 2rem auto 0;
+      padding: 0 1.4rem;
+      border: 1px solid rgba(255, 170, 190, .5);
+      border-radius: 999px;
+      background: linear-gradient(135deg, #a90c2e, #d01945);
+      color: #fff0f3;
+      font-family: Arial, sans-serif;
+      font-size: .7rem;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: .3s ease;
+    }
+
+    .yes-button:hover, .yes-button:focus-visible {
+      outline: none;
+      box-shadow: 0 0 34px rgba(255, 49, 92, .42);
+      transform: translateY(-3px);
+    }
+
+    .date-plan {
+      margin-top: 2rem;
+      padding: clamp(1.4rem, 4vw, 2.5rem);
+      border: 1px solid rgba(255, 140, 165, .35);
+      background: rgba(22, 3, 9, .72);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, .32);
+      animation: appear .7s ease both;
+    }
+
+    .date-plan[hidden] { display: none; }
+
+    .date-plan h2 {
+      margin: 0 0 .75rem;
+      color: #fff0f3;
+      font-size: clamp(1.7rem, 5vw, 2.8rem);
+      font-weight: 400;
+    }
+
+    .date-plan > p {
+      margin: 0 0 1.5rem;
+      color: #e0c5cb;
+      line-height: 1.65;
+    }
+
+    .date-plan label {
+      display: block;
+      margin-bottom: .65rem;
+      color: #f2b9c5;
+      font-family: Arial, sans-serif;
+      font-size: .68rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .date-plan textarea, .date-plan .share-copy {
+      width: 100%;
+      min-height: 110px;
+      padding: .9rem 1rem;
+      border: 1px solid rgba(255, 163, 183, .28);
+      border-radius: 8px;
+      background: rgba(5, 2, 3, .72);
+      color: #fff0f3;
+      font: inherit;
+      line-height: 1.55;
+      resize: vertical;
+    }
+
+    .date-plan textarea:focus, .date-plan .share-copy:focus {
+      outline: 2px solid rgba(255, 113, 143, .65);
+      outline-offset: 2px;
+    }
+
+    .date-plan .back { margin: 1rem 0 0; }
+
+    .share-status {
+      min-height: 1.5em;
+      margin: .9rem 0 0;
+      color: #ff9caf;
+      line-height: 1.5;
+    }
+
+    .share-copy-wrap { margin-top: 1rem; }
+    .share-copy-wrap[hidden] { display: none; }
+
+    @keyframes appear {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 600px) {
+      body { padding: 2rem 1rem; }
+      .prose { line-height: 1.78; }
+    }
+  </style>
+  <link rel="stylesheet" href="petal-hunt.css">
+  <link rel="stylesheet" href="music.css">
+</head>
+<body data-petal-page="enter2">
+  <main>
+    <article class="confession">
+      <p class="eyebrow">The words I kept in the dark</p>
+      <h1>My<br>confession.</h1>
+      <p class="prose">There is a kind of beauty that does not ask to be noticed; it simply changes the air when it arrives.<br>
+      That is the kind you carry, effortlessly, as if the night itself had dressed in its finest red just to meet you.<br>
+      Your presence has a quiet gravity, drawing every wandering thought into its orbit.<br>
+      Even the silence feels different when you are near, softer at the edges and impossibly full of meaning.<br>
+      Your eyes hold a depth I could spend a lifetime trying to understand.<br>
+      They make the dark feel less like a place to fear and more like a secret meant for two.<br>
+      When you look my way, the rest of the world loses its sharpness.<br>
+      There is only that gaze, steady and luminous, leaving my carefully guarded heart without a defense.<br>
+      Your smile is its own kind of spell, slow and certain, beautiful enough to undo every practiced line I had prepared.<br>
+      It reaches me before your words do and stays with me long after the moment has passed.<br>
+      I could recognize it in a crowded room, in a passing reflection, or in the quiet of a dream.<br>
+      There is something captivating in the way you carry yourself, a confidence that never needs to announce its power.<br>
+      You seem made of softness and fire in equal measure, tenderness wrapped around a spirit no darkness could dim.<br>
+      Your voice has a warmth that could lead me through the longest night without a single star.<br>
+      I would follow its sound through every shadow, not because I am lost, but because it feels like finding my way.<br>
+      You are breathtaking in a way that has nothing to do with perfection.<br>
+      It is the living details that make you unforgettable: the light in your expression, the grace in your movements, the honesty in your presence.<br>
+      The smallest things about you become precious simply because they belong to you.<br>
+      You make elegance feel natural and desire feel almost reverent.<br>
+      I want to remember you exactly as you are: vivid, beautiful, and wholly yourself.<br>
+      If the moon could borrow one sight from the earth, I think it would choose you beneath the midnight sky.<br>
+      If roses could envy anyone, they would envy the way your beauty never needs to bloom for approval.<br>
+      You do not brighten the darkness; you give it a reason to become beautiful.<br>
+      There is a wildness in how deeply I admire you, but never a wish to cage what makes you shine.<br>
+      I would rather stand beside your fire and be changed by its warmth than mistake love for possession.<br>
+      Let the night keep its secrets; I only want the privilege of knowing the truth of your heart.<br>
+      Let every shadow witness how carefully I would hold the parts of you the world overlooks.<br>
+      You are not a passing fascination or a pretty thought that fades with morning.<br>
+      You are the name my mind returns to when the world grows quiet.<br>
+      You are the pull beneath every distance, the red thread running through all my midnight thoughts.<br>
+      I find you beautiful when you are radiant, and no less when you are tired, quiet, or lost in thought.<br>
+      I find you beautiful because your heart gives your face its light, and your spirit makes that light impossible to forget.<br>
+      If I could offer you one certainty, it would be this: you never have to become someone else to deserve devotion.<br>
+      You already hold more than enough wonder to make a guarded heart lay down its armor.<br>
+      So keep this confession, tucked away like a pressed red rose between the pages of the night.<br>
+      Wherever life carries us, some part of me will always turn toward the warmth of you.<br>
+      And when the world falls quiet again, I will still be grateful that, for a while, I got to admire you.</p>
+      <p class="signature">Yours, beneath every midnight sky.</p>
+      <button class="yes-button" id="yesButton" type="button">Yes, let's plan our date</button>
+
+      <section class="date-plan" id="datePlan" aria-live="polite" hidden>
+        <h2>Thank you for saying yes, my love.</h2>
+        <p>I can't wait to spend a beautiful day with you. Tell me what date or plan you'd like, and share it with me.</p>
+        <form id="dateForm">
+          <label for="dateIdea">When are we going on our date?</label>
+          <textarea id="dateIdea" name="dateIdea" placeholder="Write a day, time, or date idea..." required></textarea>
+          <button class="back" type="submit">Share our date idea</button>
+          <p class="share-status" id="shareStatus" role="status" aria-live="polite"></p>
+          <div class="share-copy-wrap" id="shareCopyWrap" hidden>
+            <label for="shareCopy">Copy this message and send it to me</label>
+            <textarea class="share-copy" id="shareCopy" readonly></textarea>
+          </div>
+        </form>
+      </section>
+    </article>
+    <nav class="choices" aria-label="Choose our next chapter">
+      <button class="back" id="backChoice" type="button">← Back to our story</button>
+      <a class="back" id="futureChoice" href="enter3.html">Our future →</a>
+    </nav>
+  </main>
+  <dialog class="popup" id="popup" aria-labelledby="popupMessage">
+    <p id="popupMessage"></p>
+    <button class="back" id="closePopup" type="button">Close</button>
+  </dialog>
+  <script>
+    const popup = document.getElementById("popup");
+    const popupMessage = document.getElementById("popupMessage");
+
+    function showMessage(message) {
+      popupMessage.textContent = message;
+      popup.showModal();
+    }
+
+    document.getElementById("backChoice").addEventListener("click", () => {
+      showMessage("SIKE! NAHH, CHOOSE THE FUTURE ONE, SHORTIE.");
+    });
+
+    document.getElementById("closePopup").addEventListener("click", () => popup.close());
+
+    const datePlan = document.getElementById("datePlan");
+    const dateForm = document.getElementById("dateForm");
+    const dateIdea = document.getElementById("dateIdea");
+    const shareStatus = document.getElementById("shareStatus");
+    const shareCopy = document.getElementById("shareCopy");
+    const shareCopyWrap = document.getElementById("shareCopyWrap");
+
+    document.getElementById("yesButton").addEventListener("click", () => {
+      document.body.classList.add("celebration");
+      datePlan.hidden = false;
+      document.getElementById("yesButton").hidden = true;
+      dateIdea.focus();
+    });
+
+    function showManualShare(message, status) {
+      shareCopy.value = message;
+      shareCopyWrap.hidden = false;
+      shareStatus.textContent = status;
+    }
+
+    dateForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const message = `Our date idea: ${dateIdea.value.trim()}`;
+      shareStatus.textContent = "";
+      shareCopyWrap.hidden = true;
+
+      if (typeof navigator.share === "function") {
+        try {
+          await navigator.share({ title: "Our date", text: message });
+          shareStatus.textContent = "Shared! Now we can plan our date together.";
+        } catch (error) {
+          if (error instanceof DOMException && error.name === "AbortError") {
+            showManualShare(message, "Share dismissed. You can copy the message below and send it to me.");
+            return;
+          }
+          console.error("Couldn't open the share sheet.", error);
+          showManualShare(message, "Couldn't open sharing. Copy the message below and send it to me.");
+        }
+        return;
+      }
+
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+        try {
+          await navigator.clipboard.writeText(message);
+          shareStatus.textContent = "Copied! Paste the message into a chat so I can see it.";
+        } catch (error) {
+          console.error("Couldn't copy the date idea.", error);
+          showManualShare(message, "Couldn't copy automatically. Copy the message below and send it to me.");
+        }
+        return;
+      }
+
+      showManualShare(message, "Copy the message below and send it to me.");
+    });
+  </script>
+  <script src="petal-hunt.js" defer></script>
+  <script src="music.js" defer></script>
+</body>
+</html>

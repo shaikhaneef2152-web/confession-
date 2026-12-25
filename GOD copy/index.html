@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For My Love</title>
+  <style>
+    :root {
+      --blood: #b90e2f;
+      --red: #ff1e50;
+      --deep: #090306;
+      --cream: #ffdce3;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow: hidden;
+      color: white;
+      background:
+        radial-gradient(circle at 50% 55%, rgba(123, 5, 35, .22), transparent 27rem),
+        linear-gradient(145deg, #050203 0%, #15040a 55%, #050203 100%);
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    .flash {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      background: white;
+      pointer-events: none;
+      animation: flash 1.8s ease-out forwards;
+    }
+
+    .grain {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      opacity: .09;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+    }
+
+    .scene {
+      position: relative;
+      width: 100vw;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      isolation: isolate;
+    }
+
+    .scene::before {
+      content: "";
+      position: absolute;
+      width: 38rem;
+      height: 38rem;
+      border: 1px solid rgba(255, 46, 88, .12);
+      border-radius: 50%;
+      box-shadow: 0 0 90px rgba(180, 12, 50, .08), inset 0 0 90px rgba(180, 12, 50, .05);
+      animation: breathe 5s ease-in-out infinite;
+    }
+
+    .copy {
+      position: relative;
+      z-index: 5;
+      width: min(720px, 86vw);
+      text-align: center;
+      margin-top: -1.5rem;
+      animation: rise 1.6s .55s both;
+    }
+
+    .eyebrow {
+      margin: 0 0 1.2rem;
+      color: #dca2ae;
+      font-family: Arial, sans-serif;
+      font-size: .68rem;
+      letter-spacing: .48em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(4.2rem, 11vw, 8.8rem);
+      font-weight: 400;
+      line-height: .78;
+      letter-spacing: -.065em;
+      text-shadow: 0 10px 55px rgba(214, 12, 57, .22);
+    }
+
+    h1 span {
+      display: block;
+      margin-top: .19em;
+      color: var(--red);
+      font-size: .42em;
+      font-style: italic;
+      letter-spacing: .02em;
+      text-shadow: 0 0 30px rgba(255, 30, 80, .45);
+    }
+
+    .rizz {
+      min-height: 3.2em;
+      max-width: 510px;
+      margin: 2.1rem auto 1.5rem;
+      color: #ecd7dc;
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      line-height: 1.6;
+      font-style: italic;
+    }
+
+    .enter {
+      appearance: none;
+      border: 1px solid rgba(255, 164, 183, .38);
+      border-radius: 999px;
+      background: rgba(10, 2, 5, .48);
+      color: #fff0f3;
+      padding: 1rem 1.55rem;
+      font-family: Arial, sans-serif;
+      font-size: .7rem;
+      letter-spacing: .23em;
+      text-transform: uppercase;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      transition: .35s ease;
+    }
+
+    .enter:hover {
+      background: var(--blood);
+      border-color: #ff7f9c;
+      box-shadow: 0 0 35px rgba(255, 30, 80, .28);
+      transform: translateY(-3px);
+    }
+
+    .unlock-door {
+      position: fixed;
+      right: 5.5vw;
+      top: 50%;
+      z-index: 8;
+      width: 230px;
+      padding: 1.35rem;
+      border: 1px solid rgba(255, 133, 162, .22);
+      border-radius: 18px;
+      background: linear-gradient(145deg, rgba(31, 5, 13, .82), rgba(8, 2, 4, .88));
+      box-shadow: 0 20px 60px rgba(0, 0, 0, .45);
+      backdrop-filter: blur(14px);
+      text-align: left;
+      opacity: 0;
+      transform: translate(30px, -50%);
+      pointer-events: none;
+      transition: .7s cubic-bezier(.2,.8,.2,1);
+    }
+
+    .unlock-door.show {
+      opacity: 1;
+      transform: translate(0, -50%);
+      pointer-events: auto;
+    }
+
+    .unlock-door small {
+      display: block;
+      margin-bottom: .65rem;
+      color: #bd8894;
+      font-family: Arial, sans-serif;
+      font-size: .58rem;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+    }
+
+    .unlock-door p {
+      margin: 0 0 1rem;
+      color: #f1dbe0;
+      font-size: 1.05rem;
+      line-height: 1.45;
+    }
+
+    .door-link {
+      display: block;
+      width: 100%;
+      border: 0;
+      border-radius: 10px;
+      padding: .82rem;
+      background: var(--blood);
+      color: white;
+      font-family: Arial, sans-serif;
+      font-size: .64rem;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+      transition: .25s ease;
+    }
+
+    .door-link:hover {
+      background: var(--red);
+      box-shadow: 0 10px 30px rgba(255, 30, 80, .25);
+    }
+
+    .flower {
+      position: absolute;
+      z-index: 2;
+      width: 270px;
+      height: 270px;
+      filter: drop-shadow(0 25px 38px rgba(0, 0, 0, .75));
+      opacity: .96;
+    }
+
+    .rose { left: -65px; bottom: -95px; transform: rotate(-18deg); animation: float 7s ease-in-out infinite; }
+    .lily { right: -70px; top: -65px; transform: rotate(18deg) scale(.92); animation: float2 8s ease-in-out infinite; }
+
+    .petal {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 88px;
+      height: 145px;
+      margin: -115px 0 0 -44px;
+      border-radius: 70% 70% 48% 48%;
+      transform-origin: 50% 76%;
+      background: radial-gradient(ellipse at 50% 70%, #dd153f 0 30%, #ad092b 62%, #650318 100%);
+      border: 1px solid rgba(255, 121, 147, .12);
+      box-shadow: inset 0 -16px 25px rgba(75, 0, 18, .35);
+    }
+
+    .rose .petal:nth-child(1) { transform: rotate(0deg) scale(.9); }
+    .rose .petal:nth-child(2) { transform: rotate(72deg) scale(.85); }
+    .rose .petal:nth-child(3) { transform: rotate(144deg) scale(.88); }
+    .rose .petal:nth-child(4) { transform: rotate(216deg) scale(.82); }
+    .rose .petal:nth-child(5) { transform: rotate(288deg) scale(.92); }
+
+    .lily .petal {
+      width: 78px;
+      height: 158px;
+      margin: -125px 0 0 -39px;
+      border-radius: 80% 20% 70% 30%;
+      background: radial-gradient(ellipse at 72% 68%, #f02a55 0 25%, #b50b31 58%, #4e0618 100%);
+      transform-origin: 50% 78%;
+    }
+    .lily .petal:nth-child(1) { transform: rotate(0deg); }
+    .lily .petal:nth-child(2) { transform: rotate(60deg); }
+    .lily .petal:nth-child(3) { transform: rotate(120deg); }
+    .lily .petal:nth-child(4) { transform: rotate(180deg); }
+    .lily .petal:nth-child(5) { transform: rotate(240deg); }
+    .lily .petal:nth-child(6) { transform: rotate(300deg); }
+
+    .heart {
+      position: absolute;
+      color: rgba(255, 72, 111, .35);
+      font-size: 12px;
+      animation: drift 9s linear infinite;
+    }
+    .heart:nth-of-type(1) { left: 12%; bottom: -20px; animation-delay: -2s; }
+    .heart:nth-of-type(2) { left: 29%; bottom: -20px; animation-delay: -6s; }
+    .heart:nth-of-type(3) { right: 18%; bottom: -20px; animation-delay: -4s; }
+    .heart:nth-of-type(4) { right: 36%; bottom: -20px; animation-delay: -8s; }
+
+    @keyframes flash {
+      0%, 10% { opacity: 1; }
+      28% { opacity: .18; }
+      42% { opacity: .85; }
+      58%, 100% { opacity: 0; }
+    }
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(25px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes breathe {
+      50% { transform: scale(1.04); opacity: .65; }
+    }
+    @keyframes float {
+      50% { transform: translateY(-14px) rotate(-14deg); }
+    }
+    @keyframes float2 {
+      50% { transform: translateY(12px) rotate(14deg) scale(.92); }
+    }
+    @keyframes drift {
+      to { transform: translateY(-110vh) rotate(160deg); opacity: 0; }
+    }
+
+    @media (max-width: 700px) {
+      .scene::before { width: 23rem; height: 23rem; }
+      .copy { margin-top: -2.5rem; }
+      h1 { font-size: clamp(4rem, 19vw, 6rem); }
+      .flower { width: 190px; height: 190px; }
+      .rose { left: -90px; bottom: -72px; }
+      .lily { right: -95px; top: -48px; }
+      .petal { transform-origin: 50% 70%; }
+      .unlock-door {
+        right: 50%;
+        top: auto;
+        bottom: 1.25rem;
+        width: min(290px, 82vw);
+        transform: translate(50%, 30px);
+      }
+      .unlock-door.show { transform: translate(50%, 0); }
+    }
+  </style>
+  <link rel="stylesheet" href="petal-hunt.css">
+  <link rel="stylesheet" href="music.css">
+</head>
+<body data-petal-page="index">
+  <div class="flash"></div>
+  <div class="grain"></div>
+
+  <main class="scene">
+    <div class="heart">♥</div>
+    <div class="heart">♥</div>
+    <div class="heart">♥</div>
+    <div class="heart">♥</div>
+
+    <div class="flower rose" aria-hidden="true">
+      <i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i>
+    </div>
+
+    <div class="flower lily" aria-hidden="true">
+      <i class="petal"></i><i class="petal"></i><i class="petal"></i>
+      <i class="petal"></i><i class="petal"></i><i class="petal"></i>
+    </div>
+
+    <section class="copy">
+      <p class="eyebrow">A midnight confession</p>
+      <h1>My Love <span>my beautiful girl</span></h1>
+      <p class="rizz" id="rizz">If the stars had your eyes, the whole universe would finally understand beauty.</p>
+      <button class="enter" id="enter" type="button">Enter my heart</button>
+    </section>
+
+    <aside class="unlock-door" id="unlockDoor" aria-hidden="true">
+      <small>The last door</small>
+      <p>You survived all the rizz. You must be my favorite trouble.</p>
+      <a class="door-link" href="enter.html">Come closer</a>
+    </aside>
+  </main>
+
+  <script>
+    const lines = [
+      "If the stars had your eyes, the whole universe would finally understand beauty.",
+      "Are you gravity? Because every dark part of me is pulled toward you.",
+      "The moon is jealous tonight — it saw the way you glow.",
+      "I don't need a throne; I'd rather rule the quiet little kingdom of your heart.",
+      "You are the rose in every nightmare that reminds me I am alive.",
+      "My heart isn't yours by accident. It chose the danger of loving you."
+    ];
+    let index = 0;
+    const rizz = document.getElementById("rizz");
+    const enter = document.getElementById("enter");
+    const unlockDoor = document.getElementById("unlockDoor");
+
+    enter.addEventListener("click", () => {
+      index = (index + 1) % lines.length;
+      rizz.animate([{ opacity: 0, transform: "translateY(8px)" }, { opacity: 1, transform: "translateY(0)" }], {
+        duration: 700,
+        easing: "ease"
+      });
+      rizz.textContent = lines[index];
+      enter.textContent = index === lines.length - 1 ? "The last line" : "Another line";
+
+      if (index === lines.length - 1) {
+        unlockDoor.classList.add("show");
+        unlockDoor.setAttribute("aria-hidden", "false");
+      } else {
+        unlockDoor.classList.remove("show");
+        unlockDoor.setAttribute("aria-hidden", "true");
+      }
+    });
+
+  </script>
+  <script src="petal-hunt.js" defer></script>
+  <script src="music.js" defer></script>
+</body>
+</html>

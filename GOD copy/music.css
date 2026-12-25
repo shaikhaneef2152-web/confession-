@@ -1,0 +1,43 @@
+.site-music {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 40;
+  width: min(352px, calc(100vw - 2rem));
+  padding: .75rem;
+  border: 1px solid rgba(255, 150, 173, .3);
+  border-radius: 14px;
+  background: rgba(15, 3, 8, .94);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, .45);
+  color: #ffe7ec;
+  font-family: Arial, sans-serif;
+}
+
+.site-music h2 {
+  margin: 0 0 .45rem;
+  color: #ffe7ec;
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.site-music-status {
+  min-height: 1.4em;
+  margin: .35rem 0 0;
+  color: #dcb8c1;
+  font-size: .68rem;
+  line-height: 1.4;
+}
+
+.site-music a {
+  color: #ff9caf;
+}
+
+@media (max-width: 600px) {
+  .site-music {
+    right: .5rem;
+    bottom: .5rem;
+    width: calc(100vw - 1rem);
+  }
+}
