@@ -1,0 +1,49 @@
+.petal-hunt {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  z-index: 30;
+  max-width: min(230px, calc(100vw - 2rem));
+  padding: .75rem 1rem;
+  border: 1px solid rgba(255, 150, 173, .3);
+  border-radius: 12px;
+  background: rgba(15, 3, 8, .88);
+  box-shadow: 0 10px 35px rgba(0, 0, 0, .35);
+  color: #ffe7ec;
+  font: .68rem/1.5 Arial, sans-serif;
+  letter-spacing: .08em;
+  pointer-events: none;
+  text-transform: uppercase;
+}
+
+.petal-hunt p { margin: 0; }
+.petal-hunt-count { color: #ff9caf; }
+.petal-hunt-message { margin-top: .2rem !important; color: #dcb8c1; }
+
+.petal-hunt-target {
+  position: fixed;
+  z-index: 31;
+  width: 42px;
+  height: 56px;
+  padding: 0;
+  border: 1px solid rgba(255, 183, 198, .5);
+  border-radius: 70% 20% 70% 30%;
+  background: radial-gradient(ellipse at 35% 30%, #ff9caf, #e51c49 55%, #7c0626);
+  box-shadow: 0 0 24px rgba(241, 59, 98, .5);
+  cursor: pointer;
+  transform: translate(-50%, -50%) rotate(-24deg);
+  transition: left .55s ease, top .55s ease, scale .2s ease;
+}
+
+.petal-hunt-target:hover,
+.petal-hunt-target:focus-visible {
+  outline: 2px solid #ffd0da;
+  outline-offset: 5px;
+  scale: 1.12;
+}
+
+.petal-hunt-target[hidden] { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .petal-hunt-target { transition-duration: .01ms; }
+}

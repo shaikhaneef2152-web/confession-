@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#20030c">
+  <title>A Red Lily for You</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --red: #ef244f;
+      --rose: #ffe4ea;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      min-height: 100svh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      overflow-x: hidden;
+      overflow-y: auto;
+      perspective: 1000px;
+      perspective-origin: 50% 50%;
+      transform-style: preserve-3d;
+      color: var(--rose);
+      background:
+        radial-gradient(ellipse at 50% 48%, rgba(194, 18, 65, .42), transparent 32rem),
+        radial-gradient(ellipse at 12% 90%, rgba(126, 7, 42, .34), transparent 28rem),
+        linear-gradient(145deg, #090205, #390817 56%, #100207);
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    .stage {
+      position: relative;
+      z-index: 1;
+      width: min(900px, 92vw);
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 1rem;
+      text-align: center;
+      animation: arrive .9s ease both;
+    }
+
+    .eyebrow {
+      margin: 0 0 1rem;
+      color: #e48a9e;
+      font-family: Arial, sans-serif;
+      font-size: .7rem;
+      letter-spacing: .4em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      order: 2;
+      max-width: 850px;
+      margin: 1rem 0 0;
+      color: #fff0f3;
+      font-size: clamp(2rem, 6vw, 5.5rem);
+      font-weight: 400;
+      letter-spacing: -.035em;
+      line-height: 1.05;
+      text-shadow: 0 0 32px rgba(255, 46, 92, .35);
+    }
+
+    .continue-link {
+      order: 3;
+      display: inline-flex;
+      min-height: 48px;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1.8rem;
+      padding: 0 1.4rem;
+      border: 1px solid rgba(255, 171, 191, .42);
+      border-radius: 999px;
+      background: rgba(28, 4, 12, .66);
+      color: #fff0f3;
+      font-family: Arial, sans-serif;
+      font-size: .7rem;
+      letter-spacing: .2em;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: .3s ease;
+    }
+
+    .continue-link:hover, .continue-link:focus-visible {
+      outline: none;
+      border-color: #ff95aa;
+      background: #a90c2e;
+      box-shadow: 0 0 32px rgba(255, 46, 92, .3);
+      transform: translateY(-3px);
+    }
+
+    .lily-flower {
+      position: relative;
+      order: 1;
+      width: clamp(190px, 33vw, 280px);
+      height: clamp(190px, 33vw, 280px);
+      margin: .5rem 0;
+      filter: drop-shadow(0 18px 42px rgba(255, 28, 76, .38));
+      animation: flowerBloom 1.1s .15s cubic-bezier(.2,.8,.2,1) both;
+    }
+
+    .lily-petal {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: clamp(54px, 9vw, 75px);
+      height: clamp(112px, 20vw, 158px);
+      margin: clamp(-130px, -16vw, -90px) 0 0 clamp(-37px, -4.5vw, -27px);
+      border: 1px solid rgba(255, 176, 193, .26);
+      border-radius: 70% 70% 45% 45%;
+      clip-path: polygon(50% 0, 92% 34%, 72% 100%, 50% 87%, 28% 100%, 8% 34%);
+      background: radial-gradient(ellipse at 50% 73%, #ffb0bd 0 7%, #f13b62 30%, #b30a35 71%, #520319 100%);
+      box-shadow: inset 0 -14px 24px rgba(73, 0, 22, .38);
+      transform-origin: 50% 82%;
+      animation: petalBloom .8s ease-out both;
+    }
+
+    .lily-petal:nth-child(1) { transform: rotate(0deg); }
+    .lily-petal:nth-child(2) { transform: rotate(60deg); animation-delay: .06s; }
+    .lily-petal:nth-child(3) { transform: rotate(120deg); animation-delay: .12s; }
+    .lily-petal:nth-child(4) { transform: rotate(180deg); animation-delay: .18s; }
+    .lily-petal:nth-child(5) { transform: rotate(240deg); animation-delay: .24s; }
+    .lily-petal:nth-child(6) { transform: rotate(300deg); animation-delay: .3s; }
+
+    .lily-center {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 23px;
+      height: 23px;
+      border: 2px solid #ffd0a3;
+      border-radius: 50%;
+      background: #f6b84a;
+      box-shadow: 0 0 22px rgba(255, 181, 85, .85);
+      transform: translate(-50%, -50%);
+    }
+
+    .lily-leaf {
+      position: absolute;
+      bottom: 1rem;
+      left: 50%;
+      width: 82px;
+      height: 30px;
+      border-radius: 100% 0 100% 0;
+      background: linear-gradient(135deg, #668850, #192f1d);
+      transform: translateX(-85%) rotate(-16deg);
+      transform-origin: right center;
+    }
+
+    .pixel {
+      position: fixed;
+      z-index: 2;
+      top: 50%;
+      left: 50%;
+      width: 8px;
+      height: 8px;
+      border-radius: 1px;
+      background: var(--pixel-color);
+      box-shadow: 0 0 16px var(--pixel-color), 0 0 28px rgba(255, 35, 75, .55);
+      pointer-events: none;
+      animation: pixelBurst3d var(--pixel-duration) cubic-bezier(.12,.7,.3,1) var(--pixel-delay) forwards;
+    }
+
+    @keyframes pixelBurst3d {
+      0% {
+        opacity: 1;
+        transform: translate3d(-50%, -50%, 0) scale(.35);
+      }
+      55% {
+        opacity: 1;
+        transform: translate3d(calc(-50% + var(--pixel-mid-x)), calc(-50% + var(--pixel-mid-y)), var(--pixel-mid-z)) rotateX(360deg) rotateY(270deg) rotateZ(180deg) scale(1.45);
+      }
+      100% {
+        opacity: 0;
+        transform: translate3d(calc(-50% + var(--pixel-x)), calc(-50% + var(--pixel-y)), var(--pixel-z)) rotateX(720deg) rotateY(540deg) rotateZ(360deg) scale(.25);
+      }
+    }
+
+    @keyframes flowerBloom {
+      from { opacity: 0; transform: translateY(22px) scale(.75) rotate(-8deg); }
+      to { opacity: 1; transform: translateY(0) scale(1) rotate(0); }
+    }
+
+    @keyframes petalBloom {
+      from { opacity: 0; scale: .2; }
+      to { opacity: 1; scale: 1; }
+    }
+
+    @keyframes arrive {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+      }
+    }
+
+    @media (max-width: 500px) {
+      .eyebrow { letter-spacing: .24em; }
+    }
+  </style>
+  <link rel="stylesheet" href="petal-hunt.css">
+  <link rel="stylesheet" href="music.css">
+</head>
+<body data-petal-page="enter4">
+  <main class="stage">
+    <p class="eyebrow">A little something just for you</p>
+    <div class="lily-flower" aria-hidden="true">
+      <span class="lily-petal"></span><span class="lily-petal"></span><span class="lily-petal"></span>
+      <span class="lily-petal"></span><span class="lily-petal"></span><span class="lily-petal"></span>
+      <span class="lily-leaf"></span><span class="lily-center"></span>
+    </div>
+    <h1>RED LILYS ARE FOR ME THENN 😏</h1>
+    <a class="continue-link" href="enter5.html">Continue →</a>
+  </main>
+
+  <script>
+    const palette = ["#ff1744", "#d90429", "#ff335f", "#a00023", "#ff7894"];
+
+    function burstAcrossScreen() {
+      for (let i = 0; i < 320; i++) {
+        const pixel = document.createElement("span");
+        const travelX = (Math.random() - 0.5) * 120;
+        const travelY = (Math.random() - 0.5) * 120;
+        const depth = 180 + Math.random() * 620;
+
+        pixel.className = "pixel";
+        pixel.setAttribute("aria-hidden", "true");
+        pixel.style.setProperty("--pixel-color", palette[Math.floor(Math.random() * palette.length)]);
+        pixel.style.setProperty("--pixel-x", `${travelX}vw`);
+        pixel.style.setProperty("--pixel-y", `${travelY}vh`);
+        pixel.style.setProperty("--pixel-mid-x", `${travelX * 0.48}vw`);
+        pixel.style.setProperty("--pixel-mid-y", `${travelY * 0.48}vh`);
+        pixel.style.setProperty("--pixel-z", `${depth}px`);
+        pixel.style.setProperty("--pixel-mid-z", `${depth * 0.62}px`);
+        pixel.style.setProperty("--pixel-duration", `${1.3 + Math.random() * 1.1}s`);
+        pixel.style.setProperty("--pixel-delay", `${Math.random() * 0.2}s`);
+        pixel.addEventListener("animationend", () => pixel.remove(), { once: true });
+        document.body.append(pixel);
+      }
+    }
+
+    burstAcrossScreen();
+  </script>
+  <script src="petal-hunt.js" defer></script>
+  <script src="music.js" defer></script>
+</body>
+</html>

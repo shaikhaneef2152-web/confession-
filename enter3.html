@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090306">
+  <title>Our Christmas Future</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --red: #f12b55;
+      --rose: #ffe4ea;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      overflow-x: hidden;
+      overflow-y: auto;
+      color: var(--rose);
+      background:
+        radial-gradient(ellipse at 50% 48%, rgba(177, 14, 58, .32), transparent 30rem),
+        linear-gradient(145deg, #050203, #19040b 58%, #050203);
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    .scene {
+      position: relative;
+      z-index: 1;
+      width: min(1050px, 90vw);
+      padding: 4rem 1rem;
+      text-align: center;
+      animation: arrive .9s .2s both;
+    }
+
+    .toast {
+      position: fixed;
+      z-index: 3;
+      top: 1.5rem;
+      left: 50%;
+      width: max-content;
+      max-width: calc(100vw - 2rem);
+      margin: 0;
+      padding: .9rem 1.2rem;
+      border: 1px solid rgba(255, 140, 165, .32);
+      border-radius: 999px;
+      background: rgba(22, 4, 10, .92);
+      box-shadow: 0 10px 45px rgba(0, 0, 0, .45);
+      color: #ffd8e0;
+      font-family: Arial, sans-serif;
+      font-size: .7rem;
+      letter-spacing: .14em;
+      text-align: center;
+      animation: toastIn .45s ease both, toastOut .5s 4s ease forwards;
+    }
+
+    .eyebrow {
+      margin: 0 0 1.5rem;
+      color: #c77d8d;
+      font-family: Arial, sans-serif;
+      font-size: .68rem;
+      letter-spacing: .42em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 1000px;
+      margin: 0 auto;
+      color: #fff0f3;
+      font-size: clamp(3rem, 10vw, 8.5rem);
+      font-weight: 400;
+      letter-spacing: -.055em;
+      line-height: .94;
+      text-shadow: 0 10px 60px rgba(241, 43, 85, .2);
+      text-transform: uppercase;
+    }
+
+    .prompt {
+      margin: 1.6rem 0 2.6rem;
+      color: #d3aab3;
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      font-style: italic;
+      letter-spacing: .04em;
+    }
+
+    .choices {
+      display: flex;
+      justify-content: center;
+      gap: clamp(1rem, 5vw, 3.5rem);
+    }
+
+    .choice {
+      min-width: clamp(130px, 22vw, 230px);
+      padding: .95rem 1.4rem;
+      border: 1px solid rgba(255, 169, 188, .4);
+      border-radius: 999px;
+      background: rgba(14, 3, 7, .68);
+      color: #fff0f3;
+      font-family: Arial, sans-serif;
+      font-size: clamp(1.05rem, 3vw, 1.65rem);
+      font-weight: 700;
+      letter-spacing: .25em;
+      cursor: pointer;
+      transition: .3s ease;
+    }
+
+    .choice:hover, .choice:focus-visible {
+      outline: none;
+      border-color: #ff879f;
+      background: #a90c2e;
+      box-shadow: 0 0 38px rgba(241, 43, 85, .3);
+      transform: translateY(-4px);
+    }
+
+    .choice.dodge-top-right, .choice.dodge-top-left {
+      position: fixed;
+      z-index: 4;
+      top: 1rem;
+      bottom: auto;
+    }
+
+    .choice.dodge-top-right, .choice.dodge-bottom-right {
+      right: 1rem;
+      left: auto;
+    }
+
+    .choice.dodge-top-left, .choice.dodge-bottom-left {
+      right: auto;
+      left: 1rem;
+    }
+
+    .choice.dodge-top-right, .choice.dodge-bottom-right, .choice.dodge-bottom-left {
+      animation: cornerPop .35s ease-out;
+    }
+
+    .choice.dodge-bottom-right, .choice.dodge-bottom-left {
+      top: auto;
+      bottom: 1rem;
+    }
+
+    .choice.dodge-top-left {
+      animation: doubleSpin .8s ease-in-out;
+    }
+
+    .choice.disintegrating {
+      animation: disintegrate .5s steps(5, end) forwards;
+      pointer-events: none;
+    }
+
+    .answer {
+      min-height: 2em;
+      margin: 2rem 0 0;
+      color: #ff9caf;
+      font-size: clamp(1rem, 2.4vw, 1.35rem);
+      font-style: italic;
+    }
+
+    .pixel {
+      position: fixed;
+      z-index: 2;
+      top: 50%;
+      left: 50%;
+      width: 6px;
+      height: 6px;
+      border-radius: 1px;
+      background: var(--pixel-color);
+      box-shadow: 0 0 10px var(--pixel-color);
+      pointer-events: none;
+      animation: pixelBurst var(--pixel-duration) cubic-bezier(.12,.7,.3,1) var(--pixel-delay) forwards;
+    }
+
+    @keyframes pixelBurst {
+      0% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--pixel-x)), calc(-50% + var(--pixel-y))) rotate(540deg) scale(0);
+      }
+    }
+
+    @keyframes arrive {
+      from { opacity: 0; transform: scale(.96); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes doubleSpin {
+      to { transform: rotate(720deg); }
+    }
+
+    @keyframes cornerPop {
+      from { opacity: .5; scale: .75; }
+      to { opacity: 1; scale: 1; }
+    }
+
+    @keyframes disintegrate {
+      to { opacity: 0; filter: blur(4px); transform: scale(.15) rotate(90deg); }
+    }
+
+    @keyframes toastIn {
+      from { opacity: 0; transform: translate(-50%, -16px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+
+    @keyframes toastOut {
+      to { opacity: 0; visibility: hidden; transform: translate(-50%, -8px); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    @media (max-width: 500px) {
+      .scene { width: 94vw; }
+      .eyebrow { letter-spacing: .25em; }
+      .choices { gap: .8rem; }
+      .choice { min-width: 0; flex: 1; padding: .9rem .6rem; }
+    }
+  </style>
+  <link rel="stylesheet" href="petal-hunt.css">
+  <link rel="stylesheet" href="music.css">
+</head>
+<body data-petal-page="enter3">
+  <p class="toast" role="status">GOOD, YOU'RE ON MY TRACK NOW... [EVIL LAUGH]</p>
+  <main class="scene">
+    <p class="eyebrow">A question beneath the mistletoe</p>
+    <h1>Will you be my Christmas present forever?</h1>
+    <p class="prompt">One little question. One very hopeful heart.</p>
+    <div class="choices" aria-label="Your answer">
+      <button class="choice" id="yes" type="button">YES</button>
+      <button class="choice" id="no" type="button">NO</button>
+    </div>
+    <p class="answer" id="answer" aria-live="polite"></p>
+  </main>
+
+  <script>
+    const colors = ["#ff315c", "#ff8da5", "#fff0f3", "#a90c2e"];
+
+    function burstPixels(source, count = 90) {
+      const bounds = source?.getBoundingClientRect();
+      const originX = bounds ? bounds.left + bounds.width / 2 : innerWidth / 2;
+      const originY = bounds ? bounds.top + bounds.height / 2 : innerHeight / 2;
+
+      for (let i = 0; i < count; i++) {
+        const pixel = document.createElement("span");
+        pixel.className = "pixel";
+        pixel.setAttribute("aria-hidden", "true");
+        pixel.style.left = `${originX}px`;
+        pixel.style.top = `${originY}px`;
+        pixel.style.setProperty("--pixel-color", colors[Math.floor(Math.random() * colors.length)]);
+        const travelX = (Math.random() - 0.5) * 120;
+        const travelY = (Math.random() - 0.5) * 120;
+        pixel.style.setProperty("--pixel-x", `${travelX}vw`);
+        pixel.style.setProperty("--pixel-y", `${travelY}vh`);
+        pixel.style.setProperty("--pixel-duration", `${1.3 + Math.random() * 1.1}s`);
+        pixel.style.setProperty("--pixel-delay", `${Math.random() * 0.2}s`);
+        pixel.addEventListener("animationend", () => pixel.remove(), { once: true });
+        document.body.append(pixel);
+      }
+    }
+
+    const answer = document.getElementById("answer");
+    const noButton = document.getElementById("no");
+    const noMoves = [
+      "dodge-top-right",
+      "dodge-top-left",
+      "dodge-bottom-right",
+      "dodge-bottom-left",
+      "dodge-top-right"
+    ];
+    let noMoveIndex = 0;
+    let isDisintegrating = false;
+
+    const yesButton = document.getElementById("yes");
+    yesButton.addEventListener("click", () => {
+      window.location.href = "enter4.html";
+    });
+
+    noButton.addEventListener("click", () => {
+      if (isDisintegrating) return;
+
+      if (noMoveIndex < noMoves.length) {
+        noButton.classList.remove(...noMoves);
+        noButton.classList.add(noMoves[noMoveIndex]);
+        answer.textContent = `A little detour ${noMoveIndex + 1} of ${noMoves.length}...`;
+        noMoveIndex++;
+        return;
+      }
+
+      if (noMoveIndex === noMoves.length) {
+        isDisintegrating = true;
+        noButton.classList.add("disintegrating");
+        burstPixels(noButton, 36);
+        answer.textContent = "A tiny pixel explosion—and NO is still yours.";
+        noMoveIndex++;
+        window.setTimeout(() => {
+          noButton.classList.remove("disintegrating", ...noMoves);
+          isDisintegrating = false;
+        }, 600);
+        return;
+      }
+
+      answer.textContent = "Your answer is yours always.";
+    });
+
+    burstPixels();
+  </script>
+  <script src="petal-hunt.js" defer></script>
+  <script src="music.js" defer></script>
+</body>
+</html>

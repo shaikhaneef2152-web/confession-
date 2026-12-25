@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#17040a">
+  <title>The Midnight Rose Hunt</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --rose: #ffe7ec;
+      --red: #f13b62;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 4rem 1.25rem;
+      overflow-x: hidden;
+      color: var(--rose);
+      background:
+        radial-gradient(ellipse at 50% 8%, rgba(197, 18, 65, .25), transparent 30rem),
+        linear-gradient(150deg, #070204, #260611 55%, #080205);
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    main {
+      width: min(840px, 100%);
+      margin: 0 auto;
+    }
+
+    h1 {
+      margin: 0 0 2.5rem;
+      color: #fff0f3;
+      font-size: clamp(2.5rem, 7vw, 5.8rem);
+      font-weight: 400;
+      letter-spacing: -.045em;
+      line-height: 1;
+      text-align: center;
+      text-shadow: 0 0 36px rgba(241, 59, 98, .32);
+      animation: rise .8s ease both;
+    }
+
+    .instructions {
+      margin: 0 0 1.5rem;
+      color: #dcb8c1;
+      font-size: 1.1rem;
+      line-height: 1.6;
+      text-align: center;
+    }
+
+    .rewards[hidden] { display: none; }
+
+    .rewards {
+      margin-top: 1.5rem;
+      animation: rise .6s ease both;
+    }
+
+    .rewards h2 {
+      margin: 0 0 1rem;
+      color: #fff0f3;
+      font-size: clamp(1.7rem, 4vw, 2.5rem);
+      font-weight: 400;
+      text-align: center;
+    }
+
+    main.complete {
+      min-height: calc(100svh - 8rem);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    main.complete > h1,
+    main.complete > .instructions { display: none; }
+
+    .final-lily {
+      position: relative;
+      width: clamp(150px, 26vw, 210px);
+      height: clamp(150px, 26vw, 210px);
+      margin: 0 auto 1.5rem;
+      filter: drop-shadow(0 16px 35px rgba(241, 59, 98, .34));
+    }
+
+    .final-petal {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 50px;
+      height: 104px;
+      margin: -86px 0 0 -25px;
+      border: 1px solid rgba(255, 176, 193, .24);
+      border-radius: 70% 70% 45% 45%;
+      clip-path: polygon(50% 0, 92% 34%, 72% 100%, 50% 87%, 28% 100%, 8% 34%);
+      background: radial-gradient(ellipse at 50% 73%, #ffb0bd 0 7%, #f13b62 30%, #ad0a33 72%, #520319 100%);
+      box-shadow: inset 0 -12px 20px rgba(73, 0, 22, .38);
+      transform-origin: 50% 82%;
+      animation: petalBloom .75s ease-out both;
+    }
+
+    .final-petal:nth-child(1) { transform: rotate(0deg); }
+    .final-petal:nth-child(2) { transform: rotate(60deg); animation-delay: .06s; }
+    .final-petal:nth-child(3) { transform: rotate(120deg); animation-delay: .12s; }
+    .final-petal:nth-child(4) { transform: rotate(180deg); animation-delay: .18s; }
+    .final-petal:nth-child(5) { transform: rotate(240deg); animation-delay: .24s; }
+    .final-petal:nth-child(6) { transform: rotate(300deg); animation-delay: .3s; }
+
+    .final-center {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 19px;
+      height: 19px;
+      border: 2px solid #ffd0a3;
+      border-radius: 50%;
+      background: #f6b84a;
+      box-shadow: 0 0 18px rgba(255, 181, 85, .8);
+      transform: translate(-50%, -50%);
+    }
+
+    .result {
+      margin: 0;
+      color: #fff0f3;
+      font-size: clamp(1.6rem, 5vw, 3.2rem);
+      line-height: 1.25;
+      text-align: center;
+      text-shadow: 0 0 30px rgba(241, 59, 98, .32);
+      animation: rise .7s .2s ease both;
+    }
+
+    .replay {
+      min-height: 44px;
+      margin-top: 1.75rem;
+      padding: 0 1.25rem;
+      border: 1px solid rgba(255, 150, 173, .3);
+      border-radius: 999px;
+      background: rgba(20, 4, 10, .78);
+      color: #f2dce1;
+      font-family: Arial, sans-serif;
+      font-size: .65rem;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: .25s ease;
+    }
+
+    .replay:hover, .replay:focus-visible {
+      outline: none;
+      border-color: #ff718f;
+      background: #4c0a20;
+    }
+
+    .result {
+      min-height: 1.6em;
+      margin: 1rem 0 0;
+      color: #ff9caf;
+      line-height: 1.6;
+      text-align: center;
+    }
+
+    .back {
+      display: block;
+      width: fit-content;
+      margin: 2rem auto 0;
+      color: #d598a6;
+      font-family: Arial, sans-serif;
+      font-size: .65rem;
+      letter-spacing: .18em;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: color .25s ease;
+    }
+
+    .back:hover, .back:focus-visible { color: #fff0f3; }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+      }
+    }
+
+    @media (max-width: 600px) {
+      body { padding: 2.5rem 1rem; }
+    }
+  </style>
+  <link rel="stylesheet" href="petal-hunt.css">
+  <link rel="stylesheet" href="music.css">
+</head>
+<body data-petal-page="enter5">
+  <main>
+    <h1>The Midnight Rose Hunt</h1>
+    <p class="instructions" id="instructions">Find one wandering petal on each page. Your rose is waiting here.</p>
+    <section class="rewards" id="rewards" aria-live="polite" hidden>
+      <div class="final-lily" aria-hidden="true">
+        <span class="final-petal"></span><span class="final-petal"></span><span class="final-petal"></span>
+        <span class="final-petal"></span><span class="final-petal"></span><span class="final-petal"></span>
+        <span class="final-center"></span>
+      </div>
+      <p class="result" id="loveMessage" aria-live="polite"></p>
+      <button class="replay" id="replay" type="button">Hunt for the rose again</button>
+    </section>
+    <a class="back" href="enter4.html" aria-label="Back to the red lily">← Back to the lily</a>
+  </main>
+  <script src="petal-hunt.js" defer></script>
+  <script src="music.js" defer></script>
+</body>
+</html>
